@@ -63,6 +63,29 @@ jobs:
       config: .github/typos.toml
 ```
 
+## Development
+
+This repository dogfoods its reusable workflows through `.github/workflows/ci.yml`.
+
+Local checks:
+
+```sh
+actionlint
+typos
+```
+
+The workflows that CI runs are the version source of truth for these local
+tools. Install matching releases before running the commands above:
+
+- `actionlint`: use the image tag in `.github/workflows/actionlint.yml` and
+  install that release from <https://github.com/rhysd/actionlint/releases>.
+- `typos`: use the release named in the version comment beside the pinned commit
+  in `.github/workflows/spellcheck.yml` and install it from
+  <https://github.com/crate-ci/typos/releases>.
+
+When changing the pinned typos commit, update its version comment in the same
+workflow edit. The README intentionally does not duplicate either version.
+
 ### Markdownlint
 
 ```yaml
@@ -80,14 +103,3 @@ jobs:
 
 A `.markdownlint.json` in the caller repository is picked up automatically by
 markdownlint-cli2.
-
-## Development
-
-This repository dogfoods its reusable workflows through `.github/workflows/ci.yml`.
-
-Local checks:
-
-```sh
-actionlint
-typos
-```
