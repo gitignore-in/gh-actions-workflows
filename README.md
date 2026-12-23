@@ -81,6 +81,21 @@ jobs:
 A `.markdownlint.json` in the caller repository is picked up automatically by
 markdownlint-cli2.
 
+The workflow runs `markdownlint-cli2` `0.18.1` by default. To pin a different
+release, pass `markdownlint-version` with an exact `MAJOR.MINOR.PATCH` version:
+
+```yaml
+jobs:
+  markdownlint:
+    uses: gitignore-in/gh-actions-workflows/.github/workflows/markdownlint.yml@main
+    with:
+      globs: "README.md docs/*.md"
+      markdownlint-version: "0.18.1"
+```
+
+Values that are not an exact release version, such as `latest` or `^0.18.0`,
+are rejected by the workflow.
+
 ## Development
 
 This repository dogfoods its reusable workflows through `.github/workflows/ci.yml`.
