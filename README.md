@@ -91,3 +91,12 @@ Local checks:
 actionlint
 typos
 ```
+
+The workflow files are the only version authority for these tools. Install the
+versions pinned in them from the official releases:
+
+- `actionlint`: the image tag in `.github/workflows/actionlint.yml`, released at
+  <https://github.com/rhysd/actionlint/releases>.
+- `typos`: the release annotated next to the commit SHA in
+  `.github/workflows/spellcheck.yml`, released at
+  <https://github.com/crate-ci/typos/releases>.
